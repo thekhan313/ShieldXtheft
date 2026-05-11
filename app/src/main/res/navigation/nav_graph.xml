@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment android:id="@+id/homeFragment"
+        android:name="com.shieldx.antitheft.ui.home.HomeFragment"
+        android:label="Home" />
+    <fragment android:id="@+id/galleryFragment"
+        android:name="com.shieldx.antitheft.ui.gallery.GalleryFragment"
+        android:label="Intruder Pictures" />
+
+    <fragment android:id="@+id/historyFragment"
+        android:name="com.shieldx.antitheft.ui.history.HistoryFragment"
+        android:label="Alarm History" />
+    <fragment android:id="@+id/settingsFragment"
+        android:name="com.shieldx.antitheft.ui.settings.SettingsFragment"
+        android:label="Settings" />
+    <fragment android:id="@+id/sensitivityFragment"
+        android:name="com.shieldx.antitheft.ui.settings.SensitivityFragment"
+        android:label="Sensitivity" />
+    <fragment android:id="@+id/imageViewerFragment"
+        android:name="com.shieldx.antitheft.ui.gallery.ImageViewerFragment"
+        android:label="Image Viewer" />
+    <fragment android:id="@+id/aboutFragment"
+        android:name="com.shieldx.antitheft.ui.about.AboutFragment"
+        android:label="About" />
+    <fragment android:id="@+id/batteryGuideFragment"
+        android:name="com.shieldx.antitheft.ui.settings.BatteryGuideFragment"
+        android:label="Battery Guide" />
+
+</navigation>

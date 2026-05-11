@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">ShieldXAntiTheft</string>
+    <!-- TODO: Remove or change this placeholder text -->
+
+
+
+        <string name="nav_header_title">ShieldX</string>
+        <string name="nav_header_subtitle">Protection ready</string>
+        <string name="pocket_detection">Pocket Detection</string>
+        <string name="charger_detection">Charger Detection</string>
+        <string name="motion_detection">Motion Detection</string>
+        <string name="alarm_title">⚠ Theft Alert!</string>
+        <string name="unlock_to_stop">Lock and unlock your phone to stop the alarm</string>
+        <string name="no_images">No intruder photos yet</string>
+        <string name="no_history">No alarm history</string>
+
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+</resources>

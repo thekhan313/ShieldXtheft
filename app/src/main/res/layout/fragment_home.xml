@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_gradient_home">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Animated shield header -->
+        <com.airbnb.lottie.LottieAnimationView
+            android:id="@+id/lottieShield"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="8dp"
+            app:lottie_autoPlay="true"
+            app:lottie_loop="true" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:text="ShieldX Protection"
+            android:textSize="22sp"
+            android:textColor="@color/neon_cyan"
+            android:fontFamily="@font/inter_semibold"
+            android:layout_marginBottom="24dp" />
+
+        <!-- ── POCKET DETECTION CARD ───────────────────── -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardPocket"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="6dp"
+            app:cardBackgroundColor="@color/card_bg_dark"
+            app:strokeColor="@color/neon_cyan_dim"
+            app:strokeWidth="1dp">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="20dp">
+
+                <!-- Icon + glow indicator row -->
+                <ImageView
+                    android:id="@+id/iconPocket"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/ic_pocket"
+                    android:tint="@color/neon_cyan"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <View
+                    android:id="@+id/indicatorPocket"
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:background="@drawable/bg_indicator_inactive"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tvCardTitlePocket"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Pocket Detection"
+                    android:textSize="17sp"
+                    android:textColor="@color/text_primary"
+                    android:fontFamily="@font/inter_semibold"
+                    android:layout_marginStart="12dp"
+                    app:layout_constraintStart_toEndOf="@id/iconPocket"
+                    app:layout_constraintEnd_toStartOf="@id/indicatorPocket"
+                    app:layout_constraintTop_toTopOf="@id/iconPocket" />
+
+                <TextView
+                    android:id="@+id/tvDescPocket"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Triggers alarm when phone is removed from pocket"
+                    android:textSize="12sp"
+                    android:textColor="@color/text_secondary"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginTop="2dp"
+                    app:layout_constraintStart_toEndOf="@id/iconPocket"
+                    app:layout_constraintEnd_toStartOf="@id/indicatorPocket"
+                    app:layout_constraintTop_toBottomOf="@id/tvCardTitlePocket" />
+
+                <TextView
+                    android:id="@+id/tvStatusPocket"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Inactive"
+                    android:textSize="12sp"
+                    android:textColor="@color/text_secondary"
+                    android:layout_marginTop="12dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/iconPocket" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnPocket"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:text="Start"
+                    android:textSize="13sp"
+                    app:cornerRadius="18dp"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvDescPocket" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ── CHARGER DETECTION CARD ─ (same structure, different IDs) ── -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardCharger"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="6dp"
+            app:cardBackgroundColor="@color/card_bg_dark"
+            app:strokeColor="@color/neon_cyan_dim"
+            app:strokeWidth="1dp">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="20dp">
+
+                <ImageView
+                    android:id="@+id/iconCharger"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/ic_charger"
+                    android:tint="@color/neon_amber"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <View
+                    android:id="@+id/indicatorCharger"
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:background="@drawable/bg_indicator_inactive"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tvCardTitleCharger"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Charger Detection"
+                    android:textSize="17sp"
+                    android:textColor="@color/text_primary"
+                    android:fontFamily="@font/inter_semibold"
+                    android:layout_marginStart="12dp"
+                    app:layout_constraintStart_toEndOf="@id/iconCharger"
+                    app:layout_constraintEnd_toStartOf="@id/indicatorCharger"
+                    app:layout_constraintTop_toTopOf="@id/iconCharger" />
+
+                <TextView
+                    android:id="@+id/tvDescCharger"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Alarm fires when charger is unplugged unexpectedly"
+                    android:textSize="12sp"
+                    android:textColor="@color/text_secondary"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginTop="2dp"
+                    app:layout_constraintStart_toEndOf="@id/iconCharger"
+                    app:layout_constraintEnd_toStartOf="@id/indicatorCharger"
+                    app:layout_constraintTop_toBottomOf="@id/tvCardTitleCharger" />
+
+                <TextView
+                    android:id="@+id/tvStatusCharger"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Inactive"
+                    android:textSize="12sp"
+                    android:textColor="@color/text_secondary"
+                    android:layout_marginTop="12dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/iconCharger" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCharger"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:text="Start"
+                    android:textSize="13sp"
+                    app:cornerRadius="18dp"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvDescCharger" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ── MOTION DETECTION CARD ─ (same structure) ── -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardMotion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="6dp"
+            app:cardBackgroundColor="@color/card_bg_dark"
+            app:strokeColor="@color/neon_cyan_dim"
+            app:strokeWidth="1dp">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="20dp">
+
+                <ImageView
+                    android:id="@+id/iconMotion"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/ic_motion"
+                    android:tint="@color/neon_green"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <View
+                    android:id="@+id/indicatorMotion"
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:background="@drawable/bg_indicator_inactive"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tvCardTitleMotion"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Motion Detection"
+                    android:textSize="17sp"
+                    android:textColor="@color/text_primary"
+                    android:fontFamily="@font/inter_semibold"
+                    android:layout_marginStart="12dp"
+                    app:layout_constraintStart_toEndOf="@id/iconMotion"
+                    app:layout_constraintEnd_toStartOf="@id/indicatorMotion"
+                    app:layout_constraintTop_toTopOf="@id/iconMotion" />
+
+                <TextView
+                    android:id="@+id/tvDescMotion"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Detects movement via accelerometer and sounds alarm"
+                    android:textSize="12sp"
+                    android:textColor="@color/text_secondary"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginTop="2dp"
+                    app:layout_constraintStart_toEndOf="@id/iconMotion"
+                    app:layout_constraintEnd_toStartOf="@id/indicatorMotion"
+                    app:layout_constraintTop_toBottomOf="@id/tvCardTitleMotion" />
+
+                <TextView
+                    android:id="@+id/tvStatusMotion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Inactive"
+                    android:textSize="12sp"
+                    android:textColor="@color/text_secondary"
+                    android:layout_marginTop="12dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/iconMotion" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnMotion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:text="Start"
+                    android:textSize="13sp"
+                    app:cornerRadius="18dp"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvDescMotion" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+</ScrollView>

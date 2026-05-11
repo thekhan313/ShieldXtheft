@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Charger body -->
+    <path
+        android:fillColor="#00E5FF"
+        android:pathData="M9,2H15V8H17C18.1,8 19,8.9 19,10V15C19,16.1 18.1,17 17,17H15V22H9V17H7C5.9,17 5,16.1 5,15V10C5,8.9 5.9,8 7,8H9V2Z"/>
+
+    <!-- Charger pins -->
+    <path
+        android:fillColor="#0D1117"
+        android:pathData="M10,0H11V3H10V0ZM13,0H14V3H13V0Z"/>
+</vector>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+
+
+        <!-- Cyber-security dark theme palette -->
+        <color name="surface_dark">#0D1117</color>
+        <color name="card_bg_dark">#161B22</color>
+        <color name="neon_cyan">#00E5FF</color>
+        <color name="neon_cyan_dim">#1A4A52</color>
+        <color name="neon_amber">#FFB300</color>
+        <color name="neon_green">#00E676</color>
+        <color name="text_primary">#E6EDF3</color>
+        <color name="text_secondary">#8B949E</color>
+        <color name="indicator_active">#00E676</color>
+        <color name="indicator_inactive">#30363D</color>
+        <color name="colorBackground">#0D1117</color>
+    <color name="neon_red">#FF3B3B</color>
+    <color name="drawer_item_color">#C9D1D9</color>
+
+        <color name="badge_pocket">#00E5FF</color>
+        <color name="badge_charger">#FFB300</color>
+        <color name="badge_motion">#00E676</color>
+
+
+
+
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

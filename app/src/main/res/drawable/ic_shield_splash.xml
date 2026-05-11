@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Shield Background -->
+    <path
+        android:fillColor="#00E5FF"
+        android:pathData="M12,2L4,5V11C4,16.55 7.84,21.74 12,23C16.16,21.74 20,16.55 20,11V5L12,2Z"/>
+
+    <!-- Inner Lock -->
+    <path
+        android:fillColor="#0D1117"
+        android:pathData="M12,8C10.34,8 9,9.34 9,11V12H8C7.45,12 7,12.45 7,13V17C7,17.55 7.45,18 8,18H16C16.55,18 17,17.55 17,17V13C17,12.45 16.55,12 16,12H15V11C15,9.34 13.66,8 12,8ZM10.5,11C10.5,10.17 11.17,9.5 12,9.5C12.83,9.5 13.5,10.17 13.5,11V12H10.5V11Z"/>
+</vector>
