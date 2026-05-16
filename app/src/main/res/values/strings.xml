@@ -3,16 +3,53 @@
     <!-- TODO: Remove or change this placeholder text -->
 
 
-
-        <string name="nav_header_title">ShieldX</string>
-        <string name="nav_header_subtitle">Protection ready</string>
-        <string name="pocket_detection">Pocket Detection</string>
-        <string name="charger_detection">Charger Detection</string>
-        <string name="motion_detection">Motion Detection</string>
-        <string name="alarm_title">⚠ Theft Alert!</string>
-        <string name="unlock_to_stop">Lock and unlock your phone to stop the alarm</string>
-        <string name="no_images">No intruder photos yet</string>
-        <string name="no_history">No alarm history</string>
+    <string name="nav_header_title">ShieldX</string>
+    <string name="nav_header_subtitle">Protection ready</string>
+    <string name="charger_detection">Charger Detection</string>
+    <string name="alarm_title">⚠ Theft Alert!</string>
+    <string name="unlock_to_stop">Lock and unlock your phone to stop the alarm</string>
+    <string name="no_images">No intruder photos yet</string>
+    <string name="no_history">No alarm history</string>
 
     <string name="hello_blank_fragment">Hello blank fragment</string>
+
+
+    <string name="splash_tagline">Your phone\'s guardian</string>
+    <string name="version_name">v1.0</string>
+
+    <!-- Navigation -->
+    <string name="pocket">Pocket</string>
+    <string name="motion">Motion</string>
+    <string name="charger">Charger</string>
+    <string name="settings">Settings</string>
+    <string name="menu">Menu</string>
+
+    <!-- Onboarding -->
+    <string name="skip">Skip</string>
+    <string name="next">Next</string>
+    <string name="get_started">Get Started</string>
+    <string name="onboarding_icon_description">Feature icon</string>
+
+    <!-- Screens -->
+    <string name="pocket_detection">Pocket Detection</string>
+    <string name="motion_detection">Motion Detection</string>
+    <string name="charger_guard">Charger Guard</string>
+    <string name="alarm_history">Alarm History</string>
+    <string name="intruder_pictures">Intruder Pictures</string>
+
+    <!-- Menu items -->
+    <string name="battery_guide">Battery Guide</string>
+    <string name="about">About</string>
+    <string name="share_app">Share App</string>
+    <string name="rate_app">Rate App</string>
+    <string name="exit">Exit</string>
+
+    <!-- Notifications -->
+    <string name="notif_pocket_title">Pocket Protection Active</string>
+    <string name="notif_motion_title">Motion Protection Active</string>
+    <string name="notif_charger_title">Charger Protection Active</string>
+    <string name="notif_alarm_title">⚠ ShieldX Alert!</string>
+
+    <!-- Alarm -->
+    <string name="alarm_instruction">Lock and unlock your phone to stop the alarm</string>
 </resources>

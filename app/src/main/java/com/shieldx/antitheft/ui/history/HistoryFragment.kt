@@ -1,5 +1,6 @@
 package com.shieldx.antitheft.ui.history
 
+import android.app.AlertDialog
 import android.os.Bundle
 import android.view.*
 import androidx.fragment.app.Fragment
@@ -30,7 +31,7 @@ class HistoryFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         setupRecyclerView()
         observeHistory()
-        binding.btnClearHistory.setOnClickListener { viewModel.clearAll() }
+        setupClearButton()
     }
 
     private fun setupRecyclerView() {
@@ -43,11 +44,31 @@ class HistoryFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.events.collect { list ->
                 adapter.submitList(list)
+
+                // Show empty state when no history
                 binding.layoutEmpty.visibility =
                     if (list.isEmpty()) View.VISIBLE else View.GONE
                 binding.rvHistory.visibility =
                     if (list.isEmpty()) View.GONE else View.VISIBLE
+
+                // Show or hide clear button based on data
+                binding.btnClearHistory.visibility =
+                    if (list.isEmpty()) View.GONE else View.VISIBLE
             }
+        }
+    }
+
+    private fun setupClearButton() {
+        binding.btnClearHistory.setOnClickListener {
+            // Confirm before clearing all history
+            AlertDialog.Builder(requireContext())
+                .setTitle("Clear History")
+                .setMessage("Are you sure you want to delete all alarm history? This cannot be undone.")
+                .setPositiveButton("Clear All") { _, _ ->
+                    viewModel.clearAll()
+                }
+                .setNegativeButton("Cancel", null)
+                .show()
         }
     }
 

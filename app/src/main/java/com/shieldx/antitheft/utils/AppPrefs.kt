@@ -3,11 +3,7 @@ package com.shieldx.antitheft.utils
 import android.content.Context
 import android.content.SharedPreferences
 
-/**
- * Singleton wrapper around SharedPreferences.
- * Must call init(context) once from ShieldXApp.onCreate().
- */
-class AppPrefs private constructor(context: Context) {
+class AppPrefs constructor(context: Context) {
 
     private val prefs: SharedPreferences =
         context.getSharedPreferences("shieldx_settings", Context.MODE_PRIVATE)
@@ -20,23 +16,61 @@ class AppPrefs private constructor(context: Context) {
     var motionSensitivity:  Int     by IntPref (prefs, "motion_sensitivity",  12)
     var pocketSensitivity:  Int     by IntPref (prefs, "pocket_sensitivity",  5)
 
+    // ── New field — saves selected alarm tone URI ─────────────────
+    var alarmToneUri:       String  by StringPref(prefs, "alarm_tone_uri",   "")
+
+    var onboardingComplete: Boolean by BoolPref(
+        prefs,
+        "onboarding_complete",
+        false
+    )
     companion object {
-        lateinit var instance: AppPrefs
-            private set
+        @Volatile private var _instance: AppPrefs? = null
+        val instance: AppPrefs get() = _instance
+            ?: error("AppPrefs not initialised — call AppPrefs.init(context) first")
 
         fun init(context: Context) {
-            if (!::instance.isInitialized) instance = AppPrefs(context)
+            if (_instance == null) {
+                synchronized(this) {
+                    if (_instance == null) {
+                        _instance = AppPrefs(context.applicationContext)
+                    }
+                }
+            }
         }
     }
 }
 
-// Property delegates to reduce SharedPreferences boilerplate
-class BoolPref(private val p: SharedPreferences, private val key: String, private val def: Boolean) {
-    operator fun getValue(t: Any?, prop: Any?) = p.getBoolean(key, def)
-    operator fun setValue(t: Any?, prop: Any?, v: Boolean) = p.edit().putBoolean(key, v).apply()
+
+// ── Property delegates ────────────────────────────────────────────
+
+class BoolPref(
+    private val p: SharedPreferences,
+    private val key: String,
+    private val def: Boolean
+) {
+    operator fun getValue(t: Any?, prop: Any?): Boolean = p.getBoolean(key, def)
+    operator fun setValue(t: Any?, prop: Any?, v: Boolean) =
+        p.edit().putBoolean(key, v).apply()
 }
 
-class IntPref(private val p: SharedPreferences, private val key: String, private val def: Int) {
-    operator fun getValue(t: Any?, prop: Any?) = p.getInt(key, def)
-    operator fun setValue(t: Any?, prop: Any?, v: Int) = p.edit().putInt(key, v).apply()
+class IntPref(
+    private val p: SharedPreferences,
+    private val key: String,
+    private val def: Int
+) {
+    operator fun getValue(t: Any?, prop: Any?): Int = p.getInt(key, def)
+    operator fun setValue(t: Any?, prop: Any?, v: Int) =
+        p.edit().putInt(key, v).apply()
+}
+
+class StringPref(
+    private val p: SharedPreferences,
+    private val key: String,
+    private val def: String
+) {
+    operator fun getValue(t: Any?, prop: Any?): String =
+        p.getString(key, def) ?: def
+    operator fun setValue(t: Any?, prop: Any?, v: String) =
+        p.edit().putString(key, v).apply()
 }

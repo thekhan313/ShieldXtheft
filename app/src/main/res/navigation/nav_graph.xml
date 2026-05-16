@@ -1,33 +1,75 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    Navigation graph for ShieldX.
+
+    The four bottom-nav destinations (pocketFragment, motionFragment,
+    chargerFragment, settingsFragment) are declared as top-level so that
+    NavigationUI.setupWithNavController() keeps them all active without
+    showing a back-arrow in the Toolbar.
+
+    All other fragments (gallery, history, imageViewer, about,
+    batteryGuide, sensitivityFragment) remain reachable via navigate()
+    calls inside those screens.
+-->
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/homeFragment">
+    app:startDestination="@id/pocketFragment">
 
-    <fragment android:id="@+id/homeFragment"
-        android:name="com.shieldx.antitheft.ui.home.HomeFragment"
-        android:label="Home" />
-    <fragment android:id="@+id/galleryFragment"
+    <!-- ══ BOTTOM NAV TABS ══════════════════════════════════════════ -->
+
+    <fragment
+        android:id="@+id/pocketFragment"
+        android:name="com.shieldx.antitheft.ui.pocket.PocketFragment"
+        android:label="Pocket" />
+
+    <fragment
+        android:id="@+id/motionFragment"
+        android:name="com.shieldx.antitheft.ui.motion.MotionFragment"
+        android:label="Motion" />
+
+    <fragment
+        android:id="@+id/chargerFragment"
+        android:name="com.shieldx.antitheft.ui.charger.ChargerFragment"
+        android:label="Charger" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.shieldx.antitheft.ui.settings.SettingsFragment"
+        android:label="Settings" />
+
+    <!-- ══ SECONDARY SCREENS (not in bottom nav) ════════════════════ -->
+
+    <fragment
+        android:id="@+id/galleryFragment"
         android:name="com.shieldx.antitheft.ui.gallery.GalleryFragment"
         android:label="Intruder Pictures" />
 
-    <fragment android:id="@+id/historyFragment"
+    <fragment
+        android:id="@+id/historyFragment"
         android:name="com.shieldx.antitheft.ui.history.HistoryFragment"
         android:label="Alarm History" />
-    <fragment android:id="@+id/settingsFragment"
-        android:name="com.shieldx.antitheft.ui.settings.SettingsFragment"
-        android:label="Settings" />
-    <fragment android:id="@+id/sensitivityFragment"
+
+    <fragment
+        android:id="@+id/sensitivityFragment"
         android:name="com.shieldx.antitheft.ui.settings.SensitivityFragment"
         android:label="Sensitivity" />
-    <fragment android:id="@+id/imageViewerFragment"
+
+    <fragment
+        android:id="@+id/imageViewerFragment"
         android:name="com.shieldx.antitheft.ui.gallery.ImageViewerFragment"
         android:label="Image Viewer" />
-    <fragment android:id="@+id/aboutFragment"
-        android:name="com.shieldx.antitheft.ui.about.AboutFragment"
-        android:label="About" />
-    <fragment android:id="@+id/batteryGuideFragment"
+
+
+    <fragment
+        android:id="@+id/batteryGuideFragment"
         android:name="com.shieldx.antitheft.ui.settings.BatteryGuideFragment"
         android:label="Battery Guide" />
+    <fragment
+        android:id="@+id/aboutFragment"
+        android:name="com.shieldx.antitheft.fragments.AboutFragment"
+        android:label="About"
+        tools:layout="@layout/fragment_about" />
 
 </navigation>

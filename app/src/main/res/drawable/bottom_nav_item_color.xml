@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Selector used by BottomNavigationView for icon tint and text color.
+    - Selected (active) tab  → neon_cyan  (#00E5FF)
+    - Unselected tab         → text_secondary (#8B949E)
+    Compatible with API 21+ (state_checked is supported on all API levels we target).
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/neon_cyan"      android:state_checked="true" />
+    <item android:color="@color/text_secondary" />
+</selector>

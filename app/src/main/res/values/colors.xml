@@ -22,7 +22,7 @@
         <color name="badge_charger">#FFB300</color>
         <color name="badge_motion">#00E676</color>
 
-
+    <color name="bottom_nav_item_color">@drawable/bottom_nav_item_color</color>
 
 
     <color name="black">#FF000000</color>

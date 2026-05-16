@@ -1,16 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
 
-    <!-- Charger body -->
-    <path
-        android:fillColor="#00E5FF"
-        android:pathData="M9,2H15V8H17C18.1,8 19,8.9 19,10V15C19,16.1 18.1,17 17,17H15V22H9V17H7C5.9,17 5,16.1 5,15V10C5,8.9 5.9,8 7,8H9V2Z"/>
+    <!--
+        Charger Detection icon
+        A phone outline with a lightning bolt inside the screen
+        and a small plug/cable at the bottom indicating charger monitoring
+    -->
 
-    <!-- Charger pins -->
+    <!-- Phone body -->
     <path
-        android:fillColor="#0D1117"
-        android:pathData="M10,0H11V3H10V0ZM13,0H14V3H13V0Z"/>
+        android:pathData="M7,2 L17,2 Q18.5,2 18.5,3.5 L18.5,20.5 Q18.5,22 17,22 L7,22 Q5.5,22 5.5,20.5 L5.5,3.5 Q5.5,2 7,2 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.8"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Phone top speaker notch -->
+    <path
+        android:pathData="M10,4.5 L14,4.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.5"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round" />
+
+    <!-- Phone home button / bottom indicator -->
+    <path
+        android:pathData="M11,19.5 L13,19.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.5"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round" />
+
+    <!--
+        Lightning bolt inside phone screen
+        Drawn as a Z-shape / thunderbolt path
+    -->
+    <path
+        android:pathData="M13.5,7 L10.5,12.5 L12.5,12.5 L10.5,17 L15,10.5 L12.5,10.5 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.5"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
 </vector>

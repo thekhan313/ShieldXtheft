@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Motion Detection screen.
+    Full-screen layout that shows the Motion card + toggle button.
+-->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_gradient_home">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Screen header -->
+        <com.airbnb.lottie.LottieAnimationView
+            android:id="@+id/lottieShield"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="8dp"
+
+            app:lottie_fileName="motion.json"
+            app:lottie_autoPlay="true"
+            app:lottie_loop="true" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:text="Motion Detection"
+            android:textSize="22sp"
+            android:textColor="@color/neon_green"
+            android:fontFamily="@font/inter_semibold"
+            android:layout_marginBottom="24dp" />
+
+        <!-- ── MOTION DETECTION CARD ─────────────────────────────── -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardMotion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="6dp"
+            app:cardBackgroundColor="@color/card_bg_dark"
+            app:strokeColor="@color/neon_cyan_dim"
+            app:strokeWidth="1dp">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="20dp">
+
+                <ImageView
+                    android:id="@+id/iconMotion"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/ic_motion"
+                    android:tint="@color/neon_green"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <View
+                    android:id="@+id/indicatorMotion"
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:background="@drawable/bg_indicator_inactive"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tvCardTitleMotion"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Motion Detection"
+                    android:textSize="17sp"
+                    android:textColor="@color/text_primary"
+                    android:fontFamily="@font/inter_semibold"
+                    android:layout_marginStart="12dp"
+                    app:layout_constraintStart_toEndOf="@id/iconMotion"
+                    app:layout_constraintEnd_toStartOf="@id/indicatorMotion"
+                    app:layout_constraintTop_toTopOf="@id/iconMotion" />
+
+                <TextView
+                    android:id="@+id/tvDescMotion"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Detects movement via accelerometer and sounds alarm"
+                    android:textSize="12sp"
+                    android:textColor="@color/text_secondary"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginTop="2dp"
+                    app:layout_constraintStart_toEndOf="@id/iconMotion"
+                    app:layout_constraintEnd_toStartOf="@id/indicatorMotion"
+                    app:layout_constraintTop_toBottomOf="@id/tvCardTitleMotion" />
+
+                <TextView
+                    android:id="@+id/tvStatusMotion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Inactive"
+                    android:textSize="12sp"
+                    android:textColor="@color/text_secondary"
+                    android:layout_marginTop="12dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/iconMotion" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnMotion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:text="Start"
+                    android:textSize="13sp"
+                    app:cornerRadius="18dp"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvDescMotion" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Info card -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="@color/card_bg_dark"
+            app:strokeColor="@color/neon_cyan_dim"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="How it works"
+                    android:textSize="14sp"
+                    android:textColor="@color/neon_green"
+                    android:fontFamily="@font/inter_semibold"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Monitors the accelerometer continuously. If movement above the sensitivity threshold is detected while the feature is active, the alarm sounds immediately."
+                    android:textSize="12sp"
+                    android:textColor="@color/text_secondary"
+                    android:lineSpacingExtra="4dp" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+</ScrollView>

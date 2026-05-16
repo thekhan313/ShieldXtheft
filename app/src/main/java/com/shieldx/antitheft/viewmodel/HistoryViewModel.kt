@@ -15,8 +15,17 @@ class HistoryViewModel(app: Application) : AndroidViewModel(app) {
         AppDatabase.getInstance(app).alarmDao()
     )
 
+    // Room Flow → StateFlow
+    // Automatically emits new list whenever alarm_events table changes
     val events: StateFlow<List<AlarmEvent>> = repo.allEvents
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+        .stateIn(
+            scope            = viewModelScope,
+            started          = SharingStarted.WhileSubscribed(5_000),
+            initialValue     = emptyList()
+        )
 
-    fun clearAll() = viewModelScope.launch { repo.deleteAll() }
+    // Clears all rows from alarm_events table
+    fun clearAll() = viewModelScope.launch {
+        repo.deleteAll()
+    }
 }

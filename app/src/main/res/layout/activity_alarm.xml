@@ -4,51 +4,52 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#CC0000">
+    android:background="#0D0000">
 
     <!-- Pulsing warning icon -->
     <ImageView
         android:id="@+id/ivAlarmIcon"
-        android:layout_width="120dp"
-        android:layout_height="120dp"
-        android:src="@drawable/ic_alarm_warning"
-        android:tint="#FFFFFF"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:src="@drawable/ic_shield_notification"
+        android:tint="#FF1744"
         app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/tvAlertType"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/tvAlertType"
         app:layout_constraintVertical_chainStyle="packed"
         android:layout_marginBottom="32dp" />
 
-    <!-- Alert type e.g. "Motion Detected!" -->
+    <!-- Detection type e.g. "⚠ Motion Alert!" -->
     <TextView
         android:id="@+id/tvAlertType"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="⚠ Theft Detected!"
+        android:text="⚠ Theft Alert!"
         android:textSize="28sp"
-        android:textColor="#FFFFFF"
+        android:textColor="#FF1744"
         android:textStyle="bold"
         android:gravity="center"
-        android:layout_marginBottom="16dp"
+        android:layout_marginBottom="20dp"
         app:layout_constraintTop_toBottomOf="@id/ivAlarmIcon"
+        app:layout_constraintBottom_toTopOf="@id/tvInstruction"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/tvInstruction" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Instruction -->
+    <!-- Instruction text -->
     <TextView
         android:id="@+id/tvInstruction"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:text="Lock and unlock your phone to stop the alarm"
         android:textSize="16sp"
-        android:textColor="#FFCCCC"
+        android:textColor="#FFAAAAAA"
         android:gravity="center"
-        android:padding="16dp"
+        android:lineSpacingExtra="4dp"
+        android:padding="24dp"
         app:layout_constraintTop_toBottomOf="@id/tvAlertType"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

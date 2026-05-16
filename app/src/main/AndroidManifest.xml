@@ -2,56 +2,43 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- ═══════════════════════════════════════════
-         PERMISSIONS
-    ═══════════════════════════════════════════ -->
-
-    <!-- Camera for intruder photo capture -->
     <uses-permission android:name="android.permission.CAMERA" />
-    <uses-feature android:name="android.hardware.camera.front" android:required="false" />
-
-    <!-- Foreground services (Android 9+) -->
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-
-    <!-- Required for foreground service types on Android 14 -->
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
-
-    <!-- Vibration -->
     <uses-permission android:name="android.permission.VIBRATE" />
-
-    <!-- Auto-start on device boot -->
-    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-
-    <!-- Full-screen alarm overlay (Android 12+) -->
-    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
-
-    <!-- Push notifications (Android 13+) -->
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-
-    <!-- Keep CPU on while alarm is active -->
     <uses-permission android:name="android.permission.WAKE_LOCK" />
-
-    <!-- Flashlight during alarm -->
-    <uses-permission android:name="android.permission.FLASHLIGHT" />
-    <uses-feature android:name="android.hardware.camera.flash" android:required="false" />
-
-    <!-- Disable battery optimisation prompt -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
-
-    <!-- Read/write for saving intruder images (Android ≤ 9) -->
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="28"
         tools:ignore="ScopedStorage" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
 
-    <!-- ═══════════════════════════════════════════
-         APPLICATION
-    ═══════════════════════════════════════════ -->
+    <uses-feature
+        android:name="android.hardware.camera.flash"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.front"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.sensor.proximity"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.sensor.accelerometer"
+        android:required="false" />
 
     <application
+        android:name=".ShieldXApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -60,14 +47,15 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.ShieldXAntiTheft"
-        android:name=".ShieldXApp"
-        tools:targetApi="31">
-
-        <!-- ── ACTIVITIES ─────────────────────────── -->
-
-        <!-- Main launcher activity -->
+        tools:targetApi="35">
+        <activity
+            android:name=".ui.onboarding.OnboardingActivity"
+            android:exported="false" />
         <activity
             android:name=".MainActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.splash.SplashActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -75,20 +63,20 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <!-- Full-screen alarm overlay shown on lock screen -->
+        <!--
+            FIX: exported="true" is required.
+            AlarmService calls startActivity() to launch this from a background
+            service context — if exported=false it throws ActivityNotFoundException
+            on API 29+ when the task stack is empty.
+        -->
         <activity
             android:name=".ui.alarm.AlarmActivity"
-            android:exported="false"
-            android:showWhenLocked="true"
-            android:turnScreenOn="true"
-            android:launchMode="singleTask"
             android:excludeFromRecents="true"
-            android:windowSoftInputMode="stateHidden" />
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true" />
 
-        <!-- ── SERVICES ──────────────────────────── -->
-
-        <!-- Pocket detection via proximity sensor -->
         <service
             android:name=".services.PocketService"
             android:exported="false"
@@ -97,8 +85,6 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Proximity sensor monitoring for pocket detection" />
         </service>
-
-        <!-- Motion detection via accelerometer -->
         <service
             android:name=".services.MotionService"
             android:exported="false"
@@ -107,8 +93,6 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Accelerometer monitoring for motion detection" />
         </service>
-
-        <!-- Charger disconnection detection -->
         <service
             android:name=".services.ChargerService"
             android:exported="false"
@@ -117,37 +101,38 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Power state monitoring for charger detection" />
         </service>
-
-        <!-- Alarm siren + vibration + intruder photo capture -->
         <service
             android:name=".services.AlarmService"
             android:exported="false"
-            android:foregroundServiceType="camera|specialUse">
+            android:foregroundServiceType="camera|mediaPlayback|specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Alarm with front camera intruder capture" />
+                android:value="Theft alarm with camera capture and siren" />
         </service>
 
-        <!-- ── BROADCAST RECEIVERS ───────────────── -->
-
-        <!-- Stops alarm when user unlocks the phone -->
-        <!-- Registered dynamically in AlarmService — NOT declared here -->
-
-        <!-- Restarts services after device reboot -->
         <receiver
             android:name=".receivers.BootReceiver"
-            android:exported="true"
-            android:enabled="true">
+            android:enabled="true"
+            android:exported="true">
             <intent-filter android:priority="1000">
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.QUICKBOOT_POWERON" />
-                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
             </intent-filter>
         </receiver>
-
-        <!-- Charger receiver is registered dynamically inside ChargerService -->
-        <!-- NOT declared here to avoid redundant triggers when service is off -->
-
+        <!--
+            FIX: exported="true" — ACTION_SHUTDOWN and ACTION_REBOOT are
+            system broadcasts. exported=false means the OS cannot deliver
+            them to this receiver.
+        -->
+        <receiver
+            android:name=".receivers.ShutdownRestartReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter android:priority="1000">
+                <action android:name="android.intent.action.ACTION_SHUTDOWN" />
+                <action android:name="android.intent.action.REBOOT" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>

@@ -33,12 +33,14 @@ class GalleryFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         setupRecyclerView()
         observeImages()
+        observeExportResult()
     }
 
     private fun setupRecyclerView() {
         adapter = GalleryAdapter(
-            onDelete = { image -> confirmDelete(image) },
-            onView   = { image -> openFullImage(image) }
+            onDelete        = { image -> confirmDelete(image) },
+            onView          = { image -> showImageInfo(image) },
+            onSaveToGallery = { image -> confirmSaveToGallery(image) }  // ← was missing
         )
         binding.rvGallery.layoutManager = GridLayoutManager(requireContext(), 2)
         binding.rvGallery.adapter = adapter
@@ -51,7 +53,29 @@ class GalleryFragment : Fragment() {
                 binding.layoutEmpty.visibility =
                     if (list.isEmpty()) View.VISIBLE else View.GONE
                 binding.rvGallery.visibility =
-                    if (list.isEmpty()) View.GONE else View.VISIBLE
+                    if (list.isEmpty()) View.GONE   else View.VISIBLE
+            }
+        }
+    }
+
+    private fun observeExportResult() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewModel.exportResult.collect { result ->
+                result ?: return@collect
+                if (result) {
+                    Toast.makeText(
+                        requireContext(),
+                        "✅ Saved to gallery — Pictures/ShieldX",
+                        Toast.LENGTH_LONG
+                    ).show()
+                } else {
+                    Toast.makeText(
+                        requireContext(),
+                        "❌ Failed to save — check storage permission",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+                viewModel.resetExportResult()
             }
         }
     }
@@ -59,14 +83,22 @@ class GalleryFragment : Fragment() {
     private fun confirmDelete(image: IntruderImage) {
         AlertDialog.Builder(requireContext())
             .setTitle("Delete image?")
-            .setMessage("This intruder photo will be permanently removed.")
+            .setMessage("This photo will be permanently removed from ShieldX.")
             .setPositiveButton("Delete") { _, _ -> viewModel.delete(image) }
             .setNegativeButton("Cancel", null)
             .show()
     }
 
-    private fun openFullImage(image: IntruderImage) {
-        // Shows image info until a full-screen viewer fragment is added
+    private fun confirmSaveToGallery(image: IntruderImage) {
+        AlertDialog.Builder(requireContext())
+            .setTitle("Save to gallery?")
+            .setMessage("A copy will be saved to Pictures/ShieldX on your device.")
+            .setPositiveButton("Save") { _, _ -> viewModel.saveToGallery(image) }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    private fun showImageInfo(image: IntruderImage) {
         Toast.makeText(
             requireContext(),
             "📷 ${image.detectionType} — ${image.capturedAt}",

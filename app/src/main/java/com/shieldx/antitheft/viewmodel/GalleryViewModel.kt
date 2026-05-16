@@ -6,9 +6,8 @@ import androidx.lifecycle.viewModelScope
 import com.shieldx.antitheft.data.local.AppDatabase
 import com.shieldx.antitheft.data.model.IntruderImage
 import com.shieldx.antitheft.data.repository.ImageRepository
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.stateIn
+import com.shieldx.antitheft.utils.GalleryExportUtils
+import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 
 class GalleryViewModel(app: Application) : AndroidViewModel(app) {
@@ -17,11 +16,30 @@ class GalleryViewModel(app: Application) : AndroidViewModel(app) {
         AppDatabase.getInstance(app).imageDao()
     )
 
-    // Converts the Room Flow into a StateFlow the Fragment can collect
     val images: StateFlow<List<IntruderImage>> = repo.allImages
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+        .stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribed(5_000),
+            emptyList()
+        )
+
+    // Export result — true = success, false = failed, null = idle
+    private val _exportResult = MutableStateFlow<Boolean?>(null)
+    val exportResult: StateFlow<Boolean?> = _exportResult.asStateFlow()
 
     fun delete(image: IntruderImage) = viewModelScope.launch {
         repo.delete(image)
+    }
+
+    fun saveToGallery(image: IntruderImage) = viewModelScope.launch {
+        val success = GalleryExportUtils.saveToGallery(
+            getApplication(),
+            image.imagePath
+        )
+        _exportResult.value = success
+    }
+
+    fun resetExportResult() {
+        _exportResult.value = null
     }
 }

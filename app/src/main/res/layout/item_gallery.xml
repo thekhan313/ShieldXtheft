@@ -22,26 +22,24 @@
             android:layout_width="match_parent"
             android:layout_height="150dp"
             android:scaleType="centerCrop"
-            android:src="@drawable/ic_camera_placeholder" />
+            android:src="@drawable/ic_shield_notification" />
 
-        <!-- Info row -->
+        <!-- Info -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="8dp">
 
-            <!-- Detection type badge -->
+            <!-- Detection type -->
             <TextView
                 android:id="@+id/tvType"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Motion"
-                android:textSize="10sp"
-                android:textColor="@color/surface_dark"
-                android:background="@drawable/bg_badge_type"
-                android:paddingHorizontal="8dp"
-                android:paddingVertical="2dp" />
+                android:textSize="11sp"
+                android:textColor="@color/neon_cyan"
+                android:textStyle="bold" />
 
             <!-- Date/time -->
             <TextView
@@ -51,19 +49,39 @@
                 android:text="2024-11-01  14:32"
                 android:textSize="11sp"
                 android:textColor="@color/text_secondary"
-                android:layout_marginTop="4dp" />
+                android:layout_marginTop="2dp" />
 
         </LinearLayout>
 
-        <!-- Delete button -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnDelete"
-            style="@style/Widget.Material3.Button.TextButton"
+        <!-- Button row -->
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="32dp"
-            android:text="Delete"
-            android:textColor="@color/neon_red"
-            android:textSize="12sp" />
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <!-- Save to Gallery -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSaveToGallery"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1"
+                android:text="⬇ Save"
+                android:textColor="@color/neon_cyan"
+                android:textSize="11sp" />
+
+            <!-- Delete -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDelete"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1"
+                android:text="🗑 Delete"
+                android:textColor="#FF1744"
+                android:textSize="11sp" />
+
+        </LinearLayout>
 
     </LinearLayout>
 

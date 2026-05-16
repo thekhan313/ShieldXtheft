@@ -1,21 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
 
-    <!-- Motion waves -->
-    <path
-        android:fillColor="#FF3B3B"
-        android:pathData="M2,12C4,8 8,6 12,6C16,6 20,8 22,12C20,16 16,18 12,18C8,18 4,16 2,12Z"/>
+    <!--
+        Motion Detection icon
+        A phone tilted slightly with speed/motion lines on the left
+        indicating rapid movement being detected
+    -->
 
-    <!-- Inner motion dot -->
+    <!-- Phone body — slightly rotated represented by diagonal shape -->
     <path
-        android:fillColor="#0D1117"
-        android:pathData="M12,9A3,3 0 1 0 12,15A3,3 0 1 0 12,9Z"/>
+        android:pathData="M13,3 L18,3 Q19.5,3 19.5,4.5 L19.5,19.5 Q19.5,21 18,21 L13,21 Q11.5,21 11.5,19.5 L11.5,4.5 Q11.5,3 13,3 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.8"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
 
-    <!-- Signal pulse -->
+    <!-- Phone screen inner line top -->
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M12,11A1,1 0 1 0 12,13A1,1 0 1 0 12,11Z"/>
+        android:pathData="M13,5.5 L18,5.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.5"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round" />
+
+    <!-- Phone screen inner line bottom -->
+    <path
+        android:pathData="M14.5,18.5 L16.5,18.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.5"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round" />
+
+    <!-- Motion line 1 — short, closest to phone -->
+    <path
+        android:pathData="M9,8 L6.5,8"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.8"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round" />
+
+    <!-- Motion line 2 — medium -->
+    <path
+        android:pathData="M9,12 L5,12"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.8"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round" />
+
+    <!-- Motion line 3 — long, farthest from phone -->
+    <path
+        android:pathData="M9,16 L6.5,16"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.8"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round" />
+
+    <!-- Motion arrow tip on middle line -->
+    <path
+        android:pathData="M7.5,10.5 L5,12 L7.5,13.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.8"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
 </vector>

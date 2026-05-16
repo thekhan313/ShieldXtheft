@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Charger Detection screen.
+    Full-screen layout that shows the Charger card + toggle button.
+-->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_gradient_home">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Screen header -->
+        <com.airbnb.lottie.LottieAnimationView
+            android:id="@+id/lottieShield"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="8dp"
+            app:lottie_fileName="charger.json"
+            app:lottie_autoPlay="true"
+            app:lottie_loop="true"
+            android:layerType="software"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:text="Charger Detection"
+            android:textSize="22sp"
+            android:textColor="@color/neon_amber"
+            android:fontFamily="@font/inter_semibold"
+            android:layout_marginBottom="24dp" />
+
+        <!-- ── CHARGER DETECTION CARD ─────────────────────────────── -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardCharger"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="6dp"
+            app:cardBackgroundColor="@color/card_bg_dark"
+            app:strokeColor="@color/neon_cyan_dim"
+            app:strokeWidth="1dp">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="20dp">
+
+                <ImageView
+                    android:id="@+id/iconCharger"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/ic_charger"
+                    android:tint="@color/neon_amber"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <View
+                    android:id="@+id/indicatorCharger"
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:background="@drawable/bg_indicator_inactive"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tvCardTitleCharger"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Charger Detection"
+                    android:textSize="17sp"
+                    android:textColor="@color/text_primary"
+                    android:fontFamily="@font/inter_semibold"
+                    android:layout_marginStart="12dp"
+                    app:layout_constraintStart_toEndOf="@id/iconCharger"
+                    app:layout_constraintEnd_toStartOf="@id/indicatorCharger"
+                    app:layout_constraintTop_toTopOf="@id/iconCharger" />
+
+                <TextView
+                    android:id="@+id/tvDescCharger"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="Alarm fires when charger is unplugged unexpectedly"
+                    android:textSize="12sp"
+                    android:textColor="@color/text_secondary"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginTop="2dp"
+                    app:layout_constraintStart_toEndOf="@id/iconCharger"
+                    app:layout_constraintEnd_toStartOf="@id/indicatorCharger"
+                    app:layout_constraintTop_toBottomOf="@id/tvCardTitleCharger" />
+
+                <TextView
+                    android:id="@+id/tvStatusCharger"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Inactive"
+                    android:textSize="12sp"
+                    android:textColor="@color/text_secondary"
+                    android:layout_marginTop="12dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/iconCharger" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCharger"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:text="Start"
+                    android:textSize="13sp"
+                    app:cornerRadius="18dp"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tvDescCharger" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Info card -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="@color/card_bg_dark"
+            app:strokeColor="@color/neon_cyan_dim"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="How it works"
+                    android:textSize="14sp"
+                    android:textColor="@color/neon_amber"
+                    android:fontFamily="@font/inter_semibold"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Listens for the ACTION_POWER_DISCONNECTED broadcast. When the charger is unplugged while this feature is active, the alarm sounds to alert you of a potential theft attempt."
+                    android:textSize="12sp"
+                    android:textColor="@color/text_secondary"
+                    android:lineSpacingExtra="4dp" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+<TextView
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="About Developer"
+    android:textColor="@color/neon_cyan"
+    android:textSize="26sp"
+    android:textStyle="bold" />
+
+<TextView
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:layout_marginTop="16dp"
+android:lineSpacingExtra="6dp"
+android:text="I am Farman Ullah Khan from Emergesol Technologies, located at Behria Town Phase 7, Walayat Complex Plaza #75, 3rd Floor. I am passionate about Android development and cyber-security inspired applications focused on user safety and device protection."
+android:textColor="@color/text_secondary"
+android:textSize="16sp" />
+
+<TextView
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:layout_marginTop="28dp"
+android:text="About ShieldX"
+android:textColor="@color/neon_cyan"
+android:textSize="22sp"
+android:textStyle="bold" />
+
+<TextView
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:layout_marginTop="12dp"
+android:lineSpacingExtra="6dp"
+android:text="ShieldX Anti-Theft is an advanced mobile security application designed to protect your device against theft and unauthorized access. The app provides intelligent anti-theft triggers including motion detection, pocket removal detection, charger disconnect alerts, and security monitoring features to help users secure their phones in real time."
+android:textColor="@color/text_secondary"
+android:textSize="16sp" />
+
+<TextView
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:layout_marginTop="28dp"
+android:text="Privacy Policy"
+android:textColor="@color/neon_cyan"
+android:textSize="22sp"
+android:textStyle="bold" />
+
+<TextView
+android:layout_width="match_parent"
+android:layout_height="wrap_content"
+android:layout_marginTop="12dp"
+android:lineSpacingExtra="6dp"
+android:text="ShieldX respects user privacy and does not sell or misuse personal data. Permissions requested by the application are used only for anti-theft protection, alarm services, notifications, and security-related functionality. User information remains protected and is handled responsibly to ensure a safe and secure experience."
+android:textColor="@color/text_secondary"
+android:textSize="16sp" />
+    </LinearLayout>
+    </ScrollView>
+

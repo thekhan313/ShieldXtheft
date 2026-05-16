@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/menu_intruder_pictures"
+        android:title="@string/intruder_pictures" />
+
+    <item
+        android:id="@+id/menu_alarm_history"
+        android:title="@string/alarm_history" />
+
+    <item
+        android:id="@+id/menu_about"
+        android:title="@string/about" />
+
+    <item
+        android:id="@+id/menu_share"
+        android:title="@string/share_app" />
+
+    <item
+        android:id="@+id/menu_rate"
+        android:title="@string/rate_app" />
+
+    <item
+        android:id="@+id/menu_exit"
+        android:title="@string/exit" />
+
+</menu>

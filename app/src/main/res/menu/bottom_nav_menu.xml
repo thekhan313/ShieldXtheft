@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/pocketFragment"
+        android:icon="@drawable/ic_pocket"
+        android:title="Pocket" />
+
+    <item
+        android:id="@+id/motionFragment"
+        android:icon="@drawable/ic_motion"
+        android:title="Motion" />
+
+    <item
+        android:id="@+id/chargerFragment"
+        android:icon="@drawable/ic_charger"
+        android:title="Charger" />
+
+    <item
+        android:id="@+id/settingsFragment"
+        android:icon="@drawable/ic_settings"
+        android:title="Settings" />
+
+</menu>

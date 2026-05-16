@@ -1,16 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
 
-    <!-- Pocket shape -->
-    <path
-        android:fillColor="#00FFA3"
-        android:pathData="M6,3H18C19.1,3 20,3.9 20,5V19C20,20.1 19.1,21 18,21H6C4.9,21 4,20.1 4,19V5C4,3.9 4.9,3 6,3Z"/>
+    <!--
+        Pocket Detection icon
+        A shirt/breast pocket shape with a small signal arc above it
+        indicating the phone is being monitored inside the pocket
+    -->
 
-    <!-- Pocket curve -->
+    <!-- Pocket rectangle body -->
     <path
-        android:fillColor="#0D1117"
-        android:pathData="M7,7H17V11C17,13.76 14.76,16 12,16C9.24,16 7,13.76 7,11V7Z"/>
+        android:pathData="M5,8 L5,20 Q5,21 6,21 L18,21 Q19,21 19,20 L19,8 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.8"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Pocket flap / top fold -->
+    <path
+        android:pathData="M5,8 Q5,6 7,6 L17,6 Q19,6 19,8"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.8"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Waistband top line -->
+    <path
+        android:pathData="M3,6 L21,6"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.8"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round" />
+
+    <!-- Belt/top bar -->
+    <path
+        android:pathData="M3,4 Q3,3 4,3 L20,3 Q21,3 21,4 L21,6 L3,6 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.8"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+
+    <!-- Detection signal arc — small (inner) -->
+    <path
+        android:pathData="M10,13 Q12,11 14,13"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.8"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round" />
+
+    <!-- Detection signal arc — medium -->
+    <path
+        android:pathData="M8.5,15 Q12,11.5 15.5,15"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.8"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round" />
+
+    <!-- Center dot — phone location indicator -->
+    <path
+        android:pathData="M12,13 m-0.8,0 a0.8,0.8 0 1,0 1.6,0 a0.8,0.8 0 1,0 -1.6,0"
+        android:fillColor="#FFFFFF"
+        android:strokeColor="@android:color/transparent" />
+
 </vector>
