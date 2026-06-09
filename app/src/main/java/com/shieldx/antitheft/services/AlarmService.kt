@@ -34,6 +34,7 @@ class AlarmService : Service() {
 
     private var unlockReceiver: BroadcastReceiver? = null
     private var shutdownReceiver: BroadcastReceiver? = null
+    private var screenOffReceiver: BroadcastReceiver? = null
 
     private var wakeLock: PowerManager.WakeLock? = null
 
@@ -45,6 +46,11 @@ class AlarmService : Service() {
 
     private val watchdogHandler = Handler(Looper.getMainLooper())
     private var watchdogRunning = false
+
+    // Vibration watchdog — re-triggers vibration every 3 s so it survives
+    // the power button press (screen-off cancels vibration on most OEMs)
+    private val vibrationWatchdogHandler = Handler(Looper.getMainLooper())
+    private var vibrationWatchdogRunnable: Runnable? = null
 
     companion object {
         private const val TAG = "AlarmService"
@@ -79,11 +85,12 @@ class AlarmService : Service() {
                 startForegroundServiceCompat(detectionType)
 
                 startSiren()
-                startVibration()
+                startVibrationWithWatchdog()
                 startFlashlightIfEnabled()
 
                 registerUnlockReceiver()
                 registerShutdownReceiver()
+                registerScreenOffReceiver()
 
                 startWatchdog()
                 launchAlarmScreen(detectionType)
@@ -156,6 +163,28 @@ class AlarmService : Service() {
             receiver = shutdownReceiver!!,
             filter = IntentFilter(Intent.ACTION_SHUTDOWN),
             exported = true   // ← system broadcast, must be exported
+        )
+    }
+
+    // ── Screen-off receiver — re-triggers vibration immediately when the
+    // user presses the power button, so vibration never silently stops.
+    private fun registerScreenOffReceiver() {
+        if (screenOffReceiver != null) return
+        screenOffReceiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) {
+                if (intent.action == Intent.ACTION_SCREEN_OFF && isAlarmRunning) {
+                    Log.d(TAG, "Screen turned off — re-triggering vibration")
+                    // Small delay so the power-button vibration cancel completes first
+                    vibrationWatchdogHandler.postDelayed({ doVibrate() }, 300)
+                }
+            }
+        }
+        // ACTION_SCREEN_OFF is a system broadcast — must be exported on API 33+
+        ReceiverCompat.registerReceiver(
+            context = this,
+            receiver = screenOffReceiver!!,
+            filter = IntentFilter(Intent.ACTION_SCREEN_OFF),
+            exported = true
         )
     }
 
@@ -339,32 +368,75 @@ class AlarmService : Service() {
         }
     }
 
-    private fun startVibration() {
+    // ── Vibration entry-point called at alarm start ───────────────────────────
+    // Grabs the Vibrator once, starts vibration, then launches the watchdog
+    // loop that re-triggers it every 3 s so the power button can never stop it.
+    private fun startVibrationWithWatchdog() {
         if (!AppPrefs.instance.vibration) return
         try {
-            if (Build.VERSION.SDK_INT >= 31) {
-                val vm = getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager
-                vibrator = vm.defaultVibrator
+            // Obtain vibrator — API 31+ uses VibratorManager, older uses legacy service
+            vibrator = if (Build.VERSION.SDK_INT >= 31) {
+                (getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager).defaultVibrator
             } else {
                 @Suppress("DEPRECATION")
-                vibrator = getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
-            }
-            if (Build.VERSION.SDK_INT >= 26) {
-                vibrator?.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 600, 300, 600), 0))
-            } else {
-                @Suppress("DEPRECATION")
-                vibrator?.vibrate(longArrayOf(0, 600, 300, 600), 0)
+                getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
             }
         } catch (e: Exception) {
-            Log.e(TAG, "Vibration error: ${e.message}")
+            Log.e(TAG, "Vibrator acquire error: ${e.message}")
+            return
         }
+
+        doVibrate()
+        startVibrationWatchdog()
+    }
+
+    // ── Fires the actual vibration pattern — safe to call repeatedly ──────────
+    // Uses waveform with repeat=0 (loops indefinitely) on API 26+.
+    // On older APIs uses the deprecated longArray overload with repeat=0.
+    private fun doVibrate() {
+        if (!isAlarmRunning) return
+        try {
+            if (Build.VERSION.SDK_INT >= 26) {
+                // Waveform: 0 ms delay → 700 ms on → 300 ms off, repeat from index 0
+                vibrator?.vibrate(
+                    VibrationEffect.createWaveform(longArrayOf(0, 700, 300, 700), 0)
+                )
+            } else {
+                @Suppress("DEPRECATION")
+                vibrator?.vibrate(longArrayOf(0, 700, 300, 700), 0)
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "doVibrate error: ${e.message}")
+        }
+    }
+
+    // ── Watchdog: re-calls doVibrate every 3 s ───────────────────────────────
+    // Android (especially Samsung/Xiaomi) silently cancels vibration when the
+    // screen turns off.  Polling every 3 s with PARTIAL_WAKE_LOCK ensures the
+    // vibration is always restarted before the user notices a gap.
+    private fun startVibrationWatchdog() {
+        vibrationWatchdogRunnable = object : Runnable {
+            override fun run() {
+                if (!isAlarmRunning) return
+                doVibrate()
+                vibrationWatchdogHandler.postDelayed(this, 3000)
+            }
+        }
+        vibrationWatchdogHandler.postDelayed(vibrationWatchdogRunnable!!, 3000)
+    }
+
+    private fun stopVibrationWatchdog() {
+        vibrationWatchdogHandler.removeCallbacksAndMessages(null)
+        vibrationWatchdogRunnable = null
     }
 
     private fun unregisterAllReceivers() {
         runCatching { unlockReceiver?.let { unregisterReceiver(it) } }
         runCatching { shutdownReceiver?.let { unregisterReceiver(it) } }
+        runCatching { screenOffReceiver?.let { unregisterReceiver(it) } }
         unlockReceiver = null
         shutdownReceiver = null
+        screenOffReceiver = null
     }
 
     private fun stopAlarmFully() {
@@ -388,6 +460,7 @@ class AlarmService : Service() {
     private fun stopMediaAndVibration() {
         try { mediaPlayer?.stop(); mediaPlayer?.release() } catch (e: Exception) { Log.e(TAG, "Media stop error: ${e.message}") }
         mediaPlayer = null
+        stopVibrationWatchdog()
         try { vibrator?.cancel() } catch (e: Exception) { Log.e(TAG, "Vibrator cancel error: ${e.message}") }
         vibrator = null
     }
@@ -408,11 +481,6 @@ class AlarmService : Service() {
     }
 
     private fun buildAlarmNotification(type: String): Notification {
-        val stopIntent = Intent(this, AlarmService::class.java).apply { action = Constants.ACTION_STOP_ALARM }
-        val stopPendingIntent = PendingIntent.getService(
-            this, 0, stopIntent,
-            if (Build.VERSION.SDK_INT >= 23) PendingIntent.FLAG_IMMUTABLE else 0
-        )
         val fullScreenIntent = Intent(this, com.shieldx.antitheft.ui.alarm.AlarmActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
             putExtra(Constants.EXTRA_DETECTION_TYPE, type)
@@ -423,14 +491,14 @@ class AlarmService : Service() {
         )
         return NotificationCompat.Builder(this, Constants.CHANNEL_ID_ALARM)
             .setContentTitle("⚠ INTRUDER ALERT!")
-            .setContentText("Security breach detected: $type")
+            .setContentText("Security breach detected: $type — Unlock phone to stop")
             .setSmallIcon(R.drawable.ic_shield_notification)
             .setPriority(NotificationCompat.PRIORITY_MAX)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setOngoing(true)
             .setAutoCancel(false)
+            // No stop action — alarm can only be dismissed by unlocking the phone
             .setFullScreenIntent(fullScreenPendingIntent, true)
-            .addAction(R.drawable.ic_tune, "STOP ALARM", stopPendingIntent)
             .build()
     }
 

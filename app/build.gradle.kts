@@ -106,7 +106,6 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 
-
     implementation("com.tbuonomo:dotsindicator:4.3")
     implementation("com.google.android.material:material:1.12.0")
 
